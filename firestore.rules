@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.role == 'admin'; }
+    function isTeacher() { return signedIn() && request.auth.token.role in ['admin', 'teacher']; }
+    match /courses/{courseId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /students/{studentId} {
+      allow read: if isTeacher() || (signedIn() && request.auth.uid == studentId);
+      allow write: if isAdmin();
+    }
+    match /enrollments/{enrollmentId} {
+      allow read: if isTeacher() || (signedIn() && resource.data.studentId == request.auth.uid);
+      allow write: if false; // 신청 변경은 Cloud Functions 트랜잭션만 허용
+    }
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+    match /system/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /questions/{questionId} {
+      allow create: if signedIn() && request.resource.data.authorId == request.auth.uid;
+      allow read: if isAdmin() || (signedIn() && resource.data.authorId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+  }
+}

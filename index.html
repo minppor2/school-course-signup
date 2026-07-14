@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5478c7" />
+  <title>스쿨픽 | 학교 수강신청</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="loginView" class="login-shell">
+    <section class="login-brand">
+      <div class="brand-mark"><span class="material-symbols-rounded">school</span></div>
+      <p class="eyebrow">CHANGIL MIDDLE SCHOOL</p>
+      <h1>선택은 가볍게,<br><em>신청은 정확하게.</em></h1>
+      <p>학생과 선생님 모두 편리한 학교 맞춤형 수강신청 시스템</p>
+      <div class="feature-row"><span>실시간 잔여석</span><span>중복 자동 방지</span><span>모바일 최적화</span></div>
+    </section>
+    <section class="login-card">
+      <div class="mobile-logo"><span class="material-symbols-rounded">school</span> 스쿨픽</div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-login-role="student">학생 로그인</button>
+        <button class="tab" data-login-role="teacher">교사 로그인</button>
+      </div>
+      <div class="login-copy"><h2 id="loginTitle">반가워요! 👋</h2><p id="loginDesc">학번과 이름으로 로그인해 주세요.</p></div>
+      <form id="loginForm">
+        <label id="studentNoWrap">학번<input id="studentNo" value="10515" placeholder="예: 10515" autocomplete="username"></label>
+        <label>이름 또는 아이디<input id="userName" value="김하늘" placeholder="이름 입력"></label>
+        <label>비밀번호<div class="password"><input id="password" type="password" value="1234" placeholder="비밀번호 입력"><button type="button" id="togglePw" aria-label="비밀번호 보기"><span class="material-symbols-rounded">visibility</span></button></div></label>
+        <button class="primary login-btn" type="submit">로그인 <span class="material-symbols-rounded">arrow_forward</span></button>
+      </form>
+      <p class="demo-hint"><span class="material-symbols-rounded">info</span> 데모는 입력값 그대로 로그인할 수 있어요.</p>
+    </section>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="logo"><span class="brand-mark small"><span class="material-symbols-rounded">school</span></span><div><b>스쿨픽</b><small>학교 수강신청</small></div></div>
+      <nav id="nav"></nav>
+      <div class="side-help"><span class="material-symbols-rounded">support_agent</span><b>도움이 필요하신가요?</b><small>담당교사에게 문의하세요</small><button data-page="questions">질문 남기기</button></div>
+      <button id="logout" class="logout"><span class="material-symbols-rounded">logout</span> 로그아웃</button>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar"><button id="menuBtn" class="icon-btn mobile-only"><span class="material-symbols-rounded">menu</span></button><div><p class="eyebrow">2026학년도 1학기</p><h2 id="pageTitle">수강신청</h2></div><div class="top-actions"><span id="serverClock" class="clock"></span><button class="icon-btn"><span class="material-symbols-rounded">notifications</span><i></i></button><div class="profile"><div id="avatar">김</div><span><b id="profileName">김하늘</b><small id="profileRole">1학년 5반 15번</small></span></div></div></header>
+      <main id="content" class="content"></main>
+    </div>
+  </div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box"><button class="modal-close icon-btn"><span class="material-symbols-rounded">close</span></button><div id="modalBody"></div></div></div>
+  <script src="app.js"></script>
+  <script src="app-pro.js"></script>
+</body>
+</html>
